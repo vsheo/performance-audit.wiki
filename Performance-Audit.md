@@ -143,6 +143,7 @@ Page didn't prevent back/forward cache restoration
 
 ## WebPageTest
 ![image](https://github.com/user-attachments/assets/ba4b9429-49b0-4890-841a-d339e8db5d70)
+https://www.webpagetest.org/result/250414_AiDcKQ_B4B/1/details/#waterfall_view_step1
 
 Probeer in je Wiki zoveel mogelijk performance problemen te verklaren aan de hand van deze Waterfall chart
 
