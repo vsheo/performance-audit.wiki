@@ -1,32 +1,58 @@
-# Performance audit: De Koffie Salon
+# Performance audit: [De Koffie Salon](https://dekoffiesalon.nl/)
 
 ## mobile lighthouse test
 ![image](https://github.com/user-attachments/assets/38ec973b-a81d-4a51-9af5-ab941fd16afa)
 ![image](https://github.com/user-attachments/assets/f828cce6-998c-46ff-9d20-95023454ec3a)
 
-rood
-Serve images in next-gen formats Potential savings of 630 KiB
-https://developer.chrome.com/docs/lighthouse/performance/uses-webp-images/?utm_source=lighthouse&utm_medium=devtools
+### Failed audit(rood)
+***Serve images in next-gen formats - Potential savings of 630 KiB***<br>
+De afbeeldingen op deze website gebruiken JPG en PNG formaten. Dit zijn verouderde formaten, tegenwoordig zijn er modernere alternatieven zoals WebP of AVIF. Deze nieuwe formaten compressen afbeeldingen efficiënter, terwijl de kwaliteit hetzelfde blijft. Volgens Lighthouse kan met deze formaten ongeveer 630 KiB aan data worden bespaard.<br>
+[Meer over moderne img formats](https://developer.chrome.com/docs/lighthouse/performance/uses-webp-images/?utm_source=lighthouse&utm_medium=devtools)
 
-Efficiently encode images Potential savings of 493 KiB
-https://developer.chrome.com/docs/lighthouse/performance/uses-optimized-images/?utm_source=lighthouse&utm_medium=devtools
+***Efficiently encode images - Potential savings of 493 KiB***<br>
+Sommige afbeeldingen op deze site zijn groter dan nodig omdat ze niet goed gecomprimeerd zijn. Lighthouse geeft aan dat er 493 KiB aan data bespaard kan worden door de afbeeldingen efficiënter op te slaan. Dit kun je doen met [Squoosh](https://squoosh.app/), een website waar je afbeeldingen kunt uploaden en compressen naar verschillende formaten om de bestandsgrootte te verkleinen.<br>
+[Meer over encode images](https://developer.chrome.com/docs/lighthouse/performance/uses-optimized-images/?utm_source=lighthouse&utm_medium=devtools)
 
-Eliminate render-blocking resources Potential savings of 1,170 ms
-https://developer.chrome.com/docs/lighthouse/performance/render-blocking-resources/?utm_source=lighthouse&utm_medium=devtools
+***Eliminate render-blocking resources - Potential savings of 1,170 ms***<br>
+Render-blocking resources zijn CSS- en JavaScript-bestanden die de browser eerst moet downloaden en verwerken voordat de pagina correct kan worden weergegeven. Een oplossing hiervoor is het gebruik van de defer of async attributen in HTML voor JavaScript. Dit zorgt ervoor dat het script pas wordt uitgevoerd nadat de pagina is geladen, waardoor het renderen niet wordt geblokkeerd. Voor CSS kun je de rel="preload" tag gebruiken, waarmee de browser de CSS in de achtergrond laadt voordat deze nodig is, dit vermindert de laadtijd van de pagina.<br>
+[Meer over render-blocking resources](https://developer.chrome.com/docs/lighthouse/performance/render-blocking-resources/?utm_source=lighthouse&utm_medium=devtools)
 
-Largest Contentful Paint element 3,010 ms
-https://developer.chrome.com/docs/lighthouse/performance/lighthouse-largest-contentful-paint/?utm_source=lighthouse&utm_medium=devtools
+***Largest Contentful Paint(LCP) element - 3,010 ms***<br>
+Largest Contentful Paint is het grootste element dat tijdens het laden van een pagina wordt weergegeven, meestal een image of een video. Op deze website duurde het 3.010 milliseconden om dit element volledig te laden.<br>
+LCP bestaat uit vier onderdelen:<br>
+Time to First Byte (TTFB): De tijd vanaf het moment dat de gebruiker de pagina aanvraagt tot het moment waarop de browser de eerste byte van het HTML-document ontvangt.<br>
+Load delay: De tijd tussen het ontvangen van de eerste byte en het moment waarop de browser begint met het laden van de LCP-bron (zoals een afbeelding).<br>
+Load time: De tijd die nodig is om de LCP-resource (bijv. afbeelding of video) daadwerkelijk te laden.<br>
+Render delay: De tijd tussen het laden van de resource en het moment waarop het element volledig zichtbaar is op het scherm.<br>
+Het is mogelijk om LCP te optimaliseren door elk van deze stappen aan te pakken, maar een eenvoudige manier is om eerst de images en videos te compressen. Dit verkleint de bestandsgrootte waardoor het grootste element sneller kan inladen. Als de LCP na compressie nog steeds te langzaam is, kun je optimalisaties in de LCP overwegen.<br>
+[Meer over Largest Contentful Paint](https://developer.chrome.com/docs/lighthouse/performance/lighthouse-largest-contentful-paint/?utm_source=lighthouse&utm_medium=devtools)
+[LCP optimaliseren](https://web.dev/articles/optimize-lcp)
 
-Reduce unused JavaScript Potential savings of 23 KiB
-https://developer.chrome.com/docs/lighthouse/performance/unused-javascript/?utm_source=lighthouse&utm_medium=devtools
+***Reduce unused JavaScript - Potential savings of 23 KiB***<br>
+Er is JavaScript code die niet wordt gebruikt op de website. Dit vergroot de laadtijd, omdat de browser onnodige scripts moet downloaden. Een oplossing hiervoor is om ongebruikte code te verwijderen.
 
-Minify CSS Potential savings of 5 KiB
-https://developer.chrome.com/docs/lighthouse/performance/unminified-css/?utm_source=lighthouse&utm_medium=devtools
+***Minify CSS - Potential savings of 5 KiB***<br>
+Dit betekent dat er overbodige CSS is geschreven.<br>
+Bijvoorbeeld: als twee elementen dezelfde achtergrondkleur hebben, kun je dat efficiënter opschrijven.<br>
+In plaats van dit:<br>
+h1 {<br>
+  background-color: #000000;<br>
+}<br>
+h2 {<br>
+  background-color: #000000;<br>
+}<br>
 
-Reduce unused CSS Potential savings of 10 KiB
-https://developer.chrome.com/docs/lighthouse/performance/unused-css-rules/?utm_source=lighthouse&utm_medium=devtools
+kan je de slectors in 1 regel plaatsen:<br>
+h1, h2 {<br>
+  background-color: #000000;<br>
+}<br>
+Door beter gebruik te maken van CSS selectors kun je het aantal regels in je CSS bestand verminderen. Dit zorgt ervoor dat de browser de CSS sneller kan downloaden.<br>
+[Minify CSS](https://developer.chrome.com/docs/lighthouse/performance/unminified-css/?utm_source=lighthouse&utm_medium=devtools)
 
-geel
+***Reduce unused CSS - Potential savings of 10 KiB***<br>
+Het CSS bestand bevat code die niet wordt gebruikt, waardoor het groter is dan nodig. Een oplossing hiervoor is om door je CSS te gaan en overbodige regels te verwijderen.<br>
+
+verbeterings punten (geel)
 
 Preload Largest Contentful Paint image
 https://web.dev/articles/optimize-lcp?utm_source=lighthouse&utm_medium=devtools#optimize_when_the_resource_is_discovered
@@ -34,18 +60,18 @@ https://web.dev/articles/optimize-lcp?utm_source=lighthouse&utm_medium=devtools#
 Image elements do not have explicit width and height
 https://web.dev/articles/optimize-cls?utm_source=lighthouse&utm_medium=devtools#images_without_dimensions
 
-Serve static assets with an efficient cache policy 12 resources found
+Serve static assets with an efficient cache policy - 12 resources found
 https://developer.chrome.com/docs/lighthouse/performance/uses-long-cache-ttl/?utm_source=lighthouse&utm_medium=devtools
 
 Ensure text remains visible during webfont load
 https://developer.chrome.com/docs/lighthouse/performance/font-display/?utm_source=lighthouse&utm_medium=devtools
 
-grijs
-Avoid large layout shifts 2 layout shifts found
+Niet getest (grijs)
+Avoid large layout shifts - 2 layout shifts found
 https://web.dev/articles/cls?utm_source=lighthouse&utm_medium=devtools#what_is_cls
 https://web.dev/articles/optimize-cls?utm_source=lighthouse&utm_medium=devtools
 
-Avoid chaining critical requests 6 chains found
+Avoid chaining critical requests - 6 chains found
 https://developer.chrome.com/docs/lighthouse/performance/critical-request-chains/?utm_source=lighthouse&utm_medium=devtools
 
 Minimize third-party usage Third-party code blocked the main thread for 0 ms
@@ -54,7 +80,7 @@ https://web.dev/articles/optimizing-content-efficiency-loading-third-party-javas
 Avoid long main-thread tasks 1 long task found
 https://web.dev/articles/optimize-long-tasks?utm_source=lighthouse&utm_medium=devtools
 
-passed
+passed audit (groen)
 
 Properly size images
 Defer offscreen images
