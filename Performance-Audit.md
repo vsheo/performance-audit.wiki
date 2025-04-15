@@ -56,58 +56,66 @@ Het CSS bestand bevat code die niet wordt gebruikt, waardoor het groter is dan n
 
 verbeterings punten (geel)
 
-Preload Largest Contentful Paint image
-om het LCP element sneller in te laden kun je images op deze manier schrijven in HTML
-<link rel="preload" as="image" href="/images/grote-img.jpg" />
+***Preload Largest Contentful Paint image***<br>
+om het LCP element sneller in te laden kun je images op deze manier schrijven in HTML:<br>
+'<' link rel="preload" as="image" href="/images/grote-img.jpg" '>'<br>
 Met preload begint de browser de afbeelding te downloaden terwijl de pagina nog ingeladen wordt. Hierdoor wordt de afbeelding sneller weergegeven.
 
-Image elements do not have explicit width and height
+***Image elements do not have explicit width and height***<br>
 Dit betekent dat er niet is aangegeven hoe hoog en breed de imagfes moeten zijn. Hierdoor moet de browser deze afmetingen zelf berekenen terwijl de pagina wordt ingeladen, wat de laadtijd kan vertragen. Om dit te voorkomen, kun je altijd de height en width aan images aangeven CSS.
 
-Serve static assets with an efficient cache policy - 12 resources found
-Er zijn afbeeldingen en SVG bestanden op de pagina die niet gecachet worden. Dit zorgt ervoor dat de pagina bij een volgend bezoek weer dezelfde laadtijd heeft, omdat de browser de bestanden opnieuw moet downloaden.
-Een oplossing hiervoor is het instellen van Cache-Control in je server.js bestand. Hiermee kun je aangeven dat de bestanden, zoals afbeeldingen en SVG's, voor bijvoorbeeld 1 jaar gecachet moeten worden, zodat ze niet elke keer opnieuw gedownload hoeven te worden.
+***Serve static assets with an efficient cache policy - 12 resources found***<br>
+Er zijn afbeeldingen en SVG bestanden op de pagina die niet gecachet worden. Dit zorgt ervoor dat de pagina bij een volgend bezoek weer dezelfde laadtijd heeft, omdat de browser de bestanden opnieuw moet downloaden.<br>
+Een oplossing hiervoor is het instellen van Cache-Control in je server.js bestand. Hiermee kun je aangeven dat de bestanden, zoals afbeeldingen en SVG's, voor bijvoorbeeld 1 jaar gecachet moeten worden, zodat ze niet elke keer opnieuw gedownload hoeven te worden.<br>
 [Serve static assets with an efficient cache policy](https://developer.chrome.com/docs/lighthouse/performance/uses-long-cache-ttl/?utm_source=lighthouse&utm_medium=devtools)
 
-Ensure text remains visible during webfont load
+***Ensure text remains visible during webfont load***<br>
+Deze pagina maakt gebruik van custom fonts, en het kan zijn dat de tekst tijdelijk doorzichtig of onzichtbaar is. Dit komt doordat het fallback-font (het standaard font) eerst wordt ingeladen, en pas daarna wordt het custom font geladen.<br>
+Dit betekent dat de tekst mogelijk doorzichtig is totdat het custom font volledig geladen is.<br>
+Om dit te voorkomen, kun je de volgende regel toevoegen in je @font-face in CSS:<br>
+font-display: swap;<br>
+Deze instelling zorgt ervoor dat de tekst direct zichtbaar is met het fallback-font, en zodra het custom font is geladen, wordt de tekst omgezet naar het custom font zonder onderbrekingen.<br>
 [Ensure text remains visible during webfont load](https://developer.chrome.com/docs/lighthouse/performance/font-display/?utm_source=lighthouse&utm_medium=devtools)
 
-Niet getest (grijs)
-Avoid large layout shifts - 2 layout shifts found
+
+
+###Niet getest (grijs)
+
+Avoid large layout shifts - 2 layout shifts found***<br>
 https://web.dev/articles/cls?utm_source=lighthouse&utm_medium=devtools#what_is_cls
 https://web.dev/articles/optimize-cls?utm_source=lighthouse&utm_medium=devtools
 
-Avoid chaining critical requests - 6 chains found
+***Avoid chaining critical requests - 6 chains found***<br>
 https://developer.chrome.com/docs/lighthouse/performance/critical-request-chains/?utm_source=lighthouse&utm_medium=devtools
 
-Minimize third-party usage Third-party code blocked the main thread for 0 ms
+***Minimize third-party usage Third-party code blocked the main thread for 0 ms***<br>
 https://web.dev/articles/optimizing-content-efficiency-loading-third-party-javascript?utm_source=lighthouse&utm_medium=devtools
 
-Avoid long main-thread tasks 1 long task found
+***Avoid long main-thread tasks 1 long task found***<br>
 https://web.dev/articles/optimize-long-tasks?utm_source=lighthouse&utm_medium=devtools
 
 passed audit (groen)
 
-Properly size images
-Defer offscreen images
-Minify JavaScript
-Enable text compression
-Preconnect to required origins
-Initial server response time was short Root document took 10 ms
-Avoid multiple page redirects
-Use HTTP/2
-Use video formats for animated content
-Remove duplicate modules in JavaScript bundles
-Avoid serving legacy JavaScript to modern browsers
-Avoids enormous network payloads Total size was 898 KiB
-Avoids an excessive DOM size 179 elements
-JavaScript execution time 0.2 s
-Minimizes main-thread work 0.9 s
-Largest Contentful Paint image was not lazily loaded
-Uses passive listeners to improve scrolling performance
-Avoids document.write()
-Has a <meta name="viewport"> tag with width or initial-scale
-Page didn't prevent back/forward cache restoration
+***Properly size images***<br>
+***Defer offscreen images***<br>
+***Minify JavaScript***<br>
+***Enable text compression***<br>
+***Preconnect to required origins***<br>
+***Initial server response time was short Root document took 10 ms***<br>
+***Avoid multiple page redirects***<br>
+***Use HTTP/2***<br>
+***Use video formats for animated content***<br>
+***Remove duplicate modules in JavaScript bundles***<br>
+***Avoid serving legacy JavaScript to modern browsers***<br>
+***Avoids enormous network payloads Total size was 898 KiB***<br>
+***Avoids an excessive DOM size 179 elements***<br>
+***JavaScript execution time 0.2 s***<br>
+***Minimizes main-thread work 0.9 s***<br>
+***Largest Contentful Paint image was not lazily loaded***<br>
+***Uses passive listeners to improve scrolling performance***<br>
+***Avoids document.write()***<br>
+***Has a <meta name="viewport"> tag with width or initial-scale***<br>
+***Page didn't prevent back/forward cache restoration***<br>
 
 
 
