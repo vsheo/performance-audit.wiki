@@ -52,19 +52,25 @@ Door beter gebruik te maken van CSS selectors kun je het aantal regels in je CSS
 ***Reduce unused CSS - Potential savings of 10 KiB***<br>
 Het CSS bestand bevat code die niet wordt gebruikt, waardoor het groter is dan nodig. Een oplossing hiervoor is om door je CSS te gaan en overbodige regels te verwijderen.<br>
 
+
+
 verbeterings punten (geel)
 
 Preload Largest Contentful Paint image
-https://web.dev/articles/optimize-lcp?utm_source=lighthouse&utm_medium=devtools#optimize_when_the_resource_is_discovered
+om het LCP element sneller in te laden kun je images op deze manier schrijven in HTML
+<link rel="preload" as="image" href="/images/grote-img.jpg" />
+Met preload begint de browser de afbeelding te downloaden terwijl de pagina nog ingeladen wordt. Hierdoor wordt de afbeelding sneller weergegeven.
 
 Image elements do not have explicit width and height
-https://web.dev/articles/optimize-cls?utm_source=lighthouse&utm_medium=devtools#images_without_dimensions
+Dit betekent dat er niet is aangegeven hoe hoog en breed de imagfes moeten zijn. Hierdoor moet de browser deze afmetingen zelf berekenen terwijl de pagina wordt ingeladen, wat de laadtijd kan vertragen. Om dit te voorkomen, kun je altijd de height en width aan images aangeven CSS.
 
 Serve static assets with an efficient cache policy - 12 resources found
-https://developer.chrome.com/docs/lighthouse/performance/uses-long-cache-ttl/?utm_source=lighthouse&utm_medium=devtools
+Er zijn afbeeldingen en SVG bestanden op de pagina die niet gecachet worden. Dit zorgt ervoor dat de pagina bij een volgend bezoek weer dezelfde laadtijd heeft, omdat de browser de bestanden opnieuw moet downloaden.
+Een oplossing hiervoor is het instellen van Cache-Control in je server.js bestand. Hiermee kun je aangeven dat de bestanden, zoals afbeeldingen en SVG's, voor bijvoorbeeld 1 jaar gecachet moeten worden, zodat ze niet elke keer opnieuw gedownload hoeven te worden.
+[Serve static assets with an efficient cache policy](https://developer.chrome.com/docs/lighthouse/performance/uses-long-cache-ttl/?utm_source=lighthouse&utm_medium=devtools)
 
 Ensure text remains visible during webfont load
-https://developer.chrome.com/docs/lighthouse/performance/font-display/?utm_source=lighthouse&utm_medium=devtools
+[Ensure text remains visible during webfont load](https://developer.chrome.com/docs/lighthouse/performance/font-display/?utm_source=lighthouse&utm_medium=devtools)
 
 Niet getest (grijs)
 Avoid large layout shifts - 2 layout shifts found
