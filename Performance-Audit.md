@@ -79,20 +79,26 @@ Deze instelling zorgt ervoor dat de tekst direct zichtbaar is met het fallback-f
 
 
 
-###Niet getest (grijs)
+### grijs
 
-Avoid large layout shifts - 2 layout shifts found***<br>
-https://web.dev/articles/cls?utm_source=lighthouse&utm_medium=devtools#what_is_cls
-https://web.dev/articles/optimize-cls?utm_source=lighthouse&utm_medium=devtools
+***Avoid large layout shifts - 2 layout shifts found***<br>
+Tijdens het laden van de website zijn er twee momenten waarop de layout plotseling veranderd. Dit gebeurt wanneer grote elementen pas later worden ingeladen zonder dat er vooraf ruimte voor is.<br>
+Je kunt dit oplossen door deze elementen vooraf een vaste breedte en hoogte te geven. Zo blijft de layout hetzelfde tijdens het laden.<br>
+[Optimize Cumulative Layout Shift](https://web.dev/articles/optimize-cls?utm_source=lighthouse&utm_medium=devtools)
 
 ***Avoid chaining critical requests - 6 chains found***<br>
-https://developer.chrome.com/docs/lighthouse/performance/critical-request-chains/?utm_source=lighthouse&utm_medium=devtools
+Er zijn op de pagina afhankelijke netwerkverzoeken die belangrijk zijn voor het weergeven van de content. Hoe langer deze chains zijn en hoe groter de bestanden die daarin voorkomen, hoe trager de pagina wordt geladen.<br>
+Een oplossing is om het aantal bestanden te beperken door zoveel mogelijk CSS en JavaScript samen te voegen in één bestand. Zo hoeft de browser minder aparte bestanden te downloaden.<br>
+[Avoid chaining critical requests](https://developer.chrome.com/docs/lighthouse/performance/critical-request-chains/?utm_source=lighthouse&utm_medium=devtools)
 
 ***Minimize third-party usage Third-party code blocked the main thread for 0 ms***<br>
-https://web.dev/articles/optimizing-content-efficiency-loading-third-party-javascript?utm_source=lighthouse&utm_medium=devtools
+Dit betekent dat er op deze website content wordt ingeladen van een andere website. In dit geval afbeeldingen van Instagram. Deze foto's kunnen soms de laadtijd vertragen, maar in dit geval hebben ze geen merkbare vertraging veroorzaakt.<br>
+[Load Third-Party JavaScript](https://web.dev/articles/optimizing-content-efficiency-loading-third-party-javascript?utm_source=lighthouse&utm_medium=devtools)
 
 ***Avoid long main-thread tasks 1 long task found***<br>
-https://web.dev/articles/optimize-long-tasks?utm_source=lighthouse&utm_medium=devtools
+Dit betekent dat er een stuk code was waarmee de browser te lang bezig was tijdens het laden van de pagina, meestal is dit JavaScript.<br>
+Een oplossing hiervoor is om je code op te splitsen in kleinere functies, zodat elke taak minder tijd kost.
+[Optimize long tasks](https://web.dev/articles/optimize-long-tasks?utm_source=lighthouse&utm_medium=devtools)
 
 passed audit (groen)
 
