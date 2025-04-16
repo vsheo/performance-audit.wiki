@@ -207,8 +207,32 @@ Er worden nu vier CSS bestanden geladen, waarvan één eigenlijk alleen fonts be
 Door alles in een CSS bestand te plaatsen, maak je het simpeler voor de browser, waardoor de pagina sneller kan inladen.
 
 
+## Verbeteringen
 
+de website gebruikt 4 CSS bestanden, dit kan veranderd worden naar 2, 1 voor de huistijl en 1 voor derest van de styling.
+![Screenshot 2025-04-16 091906](https://github.com/user-attachments/assets/f413ef88-523a-4898-94a1-98c39957048a)
 
+Ook Wordt er veel JavaScript in geladen op de website.
+als ik kijk naar hoe de website werkt denk ik dat javascript helemaal niet nodig is.
+
+er is heel veel CSS geschreven op deze website.
+bijvoorbeeld
+```CSS
+  .menu {
+    padding-top: 20px;
+    padding-bottom: 20px;
+  }
+
+```
+padding en margins worden vaker op deze manier geschreven.
+als het zo geschreven wordt:
+```CSS
+  .menu {
+    padding: 20px 0 20px 0;
+  }
+
+dan wordt het CSS bestand kleiner waardoor de browser dit ook sneller kan downloaden
+ook zijn er veel comments geschreven wat het CSS bestand langer maakt. dit zorgt ook ervoor dat het langer duurt om de website in te laden.
 
 
 
