@@ -193,7 +193,7 @@ voor de rest komen ze overeen met elkaar
 ![image](https://github.com/user-attachments/assets/1ad4fe7d-bca5-4cac-b119-68ff92a39a99)
 ![image](https://github.com/user-attachments/assets/14d79ca8-776a-4c0c-8f59-13a95aa7a44a)
 
-De punten die worden aangehaald in PageSpeed Insights komen overeen met die van Lighthouse.
+De website is niet vaak genoeg bezocht door gebruikers, waardoor PageSpeed Insights weinig of geen data heeft kunnen verzamelen. De punten onderaan komen overeen met die van Lighthouse.
 
 
 ## WebPageTest
