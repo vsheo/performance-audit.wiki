@@ -138,11 +138,11 @@ Page didn't prevent back/forward cache restoration<br>
 ![image](https://github.com/user-attachments/assets/1d3aaaff-d3ab-4463-9bed-af56d05bd98b)
 
 ### Failed audit(rood)
-***Serve images in next-gen formats Potential savings of 1,006 KiB<br>
-***Efficiently encode images Potential savings of 493 KiB<br>
-***Eliminate render-blocking resources Potential savings of 220 ms<br>
-***Reduce unused JavaScript – 23 KiB<br>
-***Reduce unused CSS – 10 KiB<br>
+Serve images in next-gen formats Potential savings of 1,006 KiB<br>
+Efficiently encode images Potential savings of 493 KiB<br>
+Eliminate render-blocking resources Potential savings of 220 ms<br>
+Reduce unused JavaScript – 23 KiB<br>
+Reduce unused CSS – 10 KiB<br>
 
 ### verbeterings punten (geel)
 Preload Largest Contentful Paint image<br>
@@ -150,23 +150,23 @@ Image elements do not have explicit width and height<br>
 Minify CSS Potential savings of 5 KiB<br>
 Serve static assets with an efficient cache policy 17 resources found<br>
 Ensure text remains visible during webfont load<br>
-Does not use passive listeners to improve scrolling performancebr>
+Does not use passive listeners to improve scrolling performance<br>
 Properly size images Potential savings of 514 KiB<br>
 Reduce unused CSS Potential savings of 10 KiB<br>
 Reduce unused JavaScript Potential savings of 136 KiB<br>
 
 ### grijs
-***Avoid large layout shifts 1 layout shift found<br>
-***Avoid non-composited animations 7 animated elements found<br>
-***Avoid chaining critical requests 7 chains found***<br>
-***Minimize third-party usage Third-party code blocked the main thread for 0 ms<br>
-***Largest Contentful Paint element 1,000 ms<br>
+Avoid large layout shifts 1 layout shift found<br>
+Avoid non-composited animations 7 animated elements found<br>
+Avoid chaining critical requests 7 chains found<br>
+Minimize third-party usage Third-party code blocked the main thread for 0 ms<br>
+Largest Contentful Paint element 1,000 ms<br>
 
 passed audit (groen)
 Defer offscreen images<br>
 Minify JavaScript<br>
 Enable text compression<br>
-Preconnect to required originsbr>
+Preconnect to required origins<br>
 initial server response time was short Root document took 10 ms<br>
 Avoid multiple page redirects<br>
 Use HTTP/2<br>
@@ -184,9 +184,10 @@ Page didn't prevent back/forward cache restoration<br>
 
 
 ### verschillen tussen mobile en desktop lighthouse test
-- Desktop heeft meer javascript code die niet gebruikt wordt
-- render blocking recources komen alleen op mobile voor
-voor de rest komen ze overeen met elkaar
+- De desktop versie is Largest Contentful Paint (LCP) element niet onder failed audits
+- punten die alleen op desktop voorkomen:
+     - Does not use passive listeners to improve scrolling performance
+     - Avoid non-composited animations 7 animated elements
 
 
 ## PageSpeed Insights
