@@ -175,6 +175,12 @@ passed audit (groen)
 ***Page didn't prevent back/forward cache restoration***<br>
 
 
+### verschillen tussen mobile en desktop lighthouse test
+- Desktop heeft meer javascript code die niet gebruikt wordt
+- render blocking recources komen alleen op mobile voor
+voor de rest komen ze overeen met elkaar
+
+
 ## PageSpeed Insights
 ![image](https://github.com/user-attachments/assets/b2de8b2f-cd18-4088-8fb2-f27008503f82)
 ![image](https://github.com/user-attachments/assets/16890436-dcc1-4f14-8cca-37e22b8d9296)
@@ -187,12 +193,18 @@ passed audit (groen)
 ![image](https://github.com/user-attachments/assets/1ad4fe7d-bca5-4cac-b119-68ff92a39a99)
 ![image](https://github.com/user-attachments/assets/14d79ca8-776a-4c0c-8f59-13a95aa7a44a)
 
+De punten die worden aangehaald in PageSpeed Insights komen overeen met die van Lighthouse.
+
 
 ## WebPageTest
 ![image](https://github.com/user-attachments/assets/ba4b9429-49b0-4890-841a-d339e8db5d70)
-https://www.webpagetest.org/result/250414_AiDcKQ_B4B/1/details/#waterfall_view_step1
+[webpagetest](https://www.webpagetest.org/result/250414_AiDcKQ_B4B/1/details/#waterfall_view_step1)
 
-Probeer in je Wiki zoveel mogelijk performance problemen te verklaren aan de hand van deze Waterfall chart
+In de screenshot zie je dat verschillende afbeeldingen op de pagina JPG-bestanden zijn. De grootste afbeeldingen duren tot wel 1200 ms om te laden.
+De foto's op de website kunnen omgezet worden naar WebP bestanden om de laad tijd te verminderen.
+
+Er worden nu vier CSS bestanden geladen, waarvan één eigenlijk alleen fonts bevat. De browser moet nu vier keer iets ophalen.
+Door alles in een CSS bestand te plaatsen, maak je het simpeler voor de browser, waardoor de pagina sneller kan inladen.
 
 
 
