@@ -31,6 +31,21 @@ Het is mogelijk om LCP te optimaliseren door elk van deze stappen aan te pakken,
 ***Reduce unused JavaScript - Potential savings of 23 KiB***<br>
 Er is JavaScript code die niet wordt gebruikt op de website. Dit vergroot de laadtijd, omdat de browser onnodige scripts moet downloaden. Een oplossing hiervoor is om ongebruikte code te verwijderen.
 
+***Reduce unused CSS - Potential savings of 10 KiB***<br>
+Het CSS bestand bevat code die niet wordt gebruikt, waardoor het groter is dan nodig. Een oplossing hiervoor is om door je CSS te gaan en overbodige regels te verwijderen.<br>
+
+
+
+### verbeterings punten (geel)
+
+***Preload Largest Contentful Paint image***<br>
+om het LCP element sneller in te laden kun je images op deze manier schrijven in HTML:<br>
+'<' link rel="preload" as="image" href="/images/grote-img.jpg" '>'<br>
+Met preload begint de browser de afbeelding te downloaden terwijl de pagina nog ingeladen wordt. Hierdoor wordt de afbeelding sneller weergegeven.
+
+***Image elements do not have explicit width and height***<br>
+Dit betekent dat er niet is aangegeven hoe hoog en breed de imagfes moeten zijn. Hierdoor moet de browser deze afmetingen zelf berekenen terwijl de pagina wordt ingeladen, wat de laadtijd kan vertragen. Om dit te voorkomen, kun je altijd de height en width aan images aangeven CSS.
+
 ***Minify CSS - Potential savings of 5 KiB***<br>
 Dit betekent dat er overbodige CSS is geschreven.<br>
 Bijvoorbeeld: als twee elementen dezelfde achtergrondkleur hebben, kun je dat efficiënter opschrijven.<br>
@@ -48,21 +63,6 @@ h1, h2 {<br>
 }<br>
 Door beter gebruik te maken van CSS selectors kun je het aantal regels in je CSS bestand verminderen. Dit zorgt ervoor dat de browser de CSS sneller kan downloaden.<br>
 [Minify CSS](https://developer.chrome.com/docs/lighthouse/performance/unminified-css/?utm_source=lighthouse&utm_medium=devtools)
-
-***Reduce unused CSS - Potential savings of 10 KiB***<br>
-Het CSS bestand bevat code die niet wordt gebruikt, waardoor het groter is dan nodig. Een oplossing hiervoor is om door je CSS te gaan en overbodige regels te verwijderen.<br>
-
-
-
-verbeterings punten (geel)
-
-***Preload Largest Contentful Paint image***<br>
-om het LCP element sneller in te laden kun je images op deze manier schrijven in HTML:<br>
-'<' link rel="preload" as="image" href="/images/grote-img.jpg" '>'<br>
-Met preload begint de browser de afbeelding te downloaden terwijl de pagina nog ingeladen wordt. Hierdoor wordt de afbeelding sneller weergegeven.
-
-***Image elements do not have explicit width and height***<br>
-Dit betekent dat er niet is aangegeven hoe hoog en breed de imagfes moeten zijn. Hierdoor moet de browser deze afmetingen zelf berekenen terwijl de pagina wordt ingeladen, wat de laadtijd kan vertragen. Om dit te voorkomen, kun je altijd de height en width aan images aangeven CSS.
 
 ***Serve static assets with an efficient cache policy - 12 resources found***<br>
 Er zijn afbeeldingen en SVG bestanden op de pagina die niet gecachet worden. Dit zorgt ervoor dat de pagina bij een volgend bezoek weer dezelfde laadtijd heeft, omdat de browser de bestanden opnieuw moet downloaden.<br>
@@ -100,7 +100,7 @@ Dit betekent dat er een stuk code was waarmee de browser te lang bezig was tijde
 Een oplossing hiervoor is om je code op te splitsen in kleinere functies, zodat elke taak minder tijd kost.
 [Optimize long tasks](https://web.dev/articles/optimize-long-tasks?utm_source=lighthouse&utm_medium=devtools)
 
-passed audit (groen)
+### passed audit (groen)
 
 ***Properly size images***<br>
 ***Defer offscreen images***<br>
@@ -129,12 +129,14 @@ passed audit (groen)
 ![image](https://github.com/user-attachments/assets/f2171b1b-cd7e-48c0-90d8-874d2ed72011)
 ![image](https://github.com/user-attachments/assets/1d3aaaff-d3ab-4463-9bed-af56d05bd98b)
 
-rood
+### Failed audit(rood)
 ***Serve images in next-gen formats Potential savings of 1,006 KiB***<br>
 ***Efficiently encode images Potential savings of 493 KiB***<br>
 ***Eliminate render-blocking resources Potential savings of 220 ms***<br>
+***Reduce unused JavaScript – 23 KiB***<br>
+***Reduce unused CSS – 10 KiB***<br>
 
-geel
+### verbeterings punten (geel)
 ***Preload Largest Contentful Paint image***<br>
 ***Image elements do not have explicit width and height***<br>
 ***Minify CSS Potential savings of 5 KiB***<br>
@@ -145,15 +147,14 @@ geel
 ***Reduce unused CSS Potential savings of 10 KiB***<br>
 ***Reduce unused JavaScript Potential savings of 136 KiB***<br>
 
-grijs
+### grijs
 ***Avoid large layout shifts 1 layout shift found***<br>
 ***Avoid non-composited animations 7 animated elements found***<br>
 ***Avoid chaining critical requests 7 chains found***<br>
 ***Minimize third-party usage Third-party code blocked the main thread for 0 ms***<br>
 ***Largest Contentful Paint element 1,000 ms***<br>
 
-passed
-
+passed audit (groen)
 ***Defer offscreen images***<br>
 ***Minify JavaScript***<br>
 ***Enable text compression***<br>
