@@ -235,7 +235,9 @@ dan wordt het CSS bestand kleiner waardoor de browser dit ook sneller kan downlo
 ook zijn er veel comments geschreven wat het CSS bestand langer maakt. dit zorgt ook ervoor dat het langer duurt om de website in te laden.
 
 
-
+## conclusie
+de website heeft goede score op performance. Dit komt doordat het een kleine website is.
+als we naar de code kijken dan kunnen we wel verbeteringen zien in CSS, JavaScript en bestands formaten.
 
 
 
