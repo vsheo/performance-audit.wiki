@@ -4,6 +4,8 @@
 ![image](https://github.com/user-attachments/assets/38ec973b-a81d-4a51-9af5-ab941fd16afa)
 ![image](https://github.com/user-attachments/assets/f828cce6-998c-46ff-9d20-95023454ec3a)
 
+### Dit zijn de problemen die uit de test zijn gekomen
+
 ### Failed audit(rood)
 ***Serve images in next-gen formats - Potential savings of 630 KiB***<br>
 De afbeeldingen op deze website gebruiken JPG en PNG formaten. Dit zijn verouderde formaten, tegenwoordig zijn er modernere alternatieven zoals WebP of AVIF. Deze nieuwe formaten compressen afbeeldingen efficiënter, terwijl de kwaliteit hetzelfde blijft. Volgens Lighthouse kan met deze formaten ongeveer 630 KiB aan data worden bespaard.<br>
@@ -22,9 +24,9 @@ Largest Contentful Paint is het grootste element dat tijdens het laden van een p
 LCP bestaat uit vier onderdelen:<br>
 Time to First Byte (TTFB): De tijd vanaf het moment dat de gebruiker de pagina aanvraagt tot het moment waarop de browser de eerste byte van het HTML-document ontvangt.<br>
 Load delay: De tijd tussen het ontvangen van de eerste byte en het moment waarop de browser begint met het laden van de LCP-bron (zoals een afbeelding).<br>
-Load time: De tijd die nodig is om de LCP-resource (bijv. afbeelding of video) daadwerkelijk te laden.<br>
+Load time: De tijd die nodig is om de LCP resource (bijv. afbeelding of video) daadwerkelijk te laden.<br>
 Render delay: De tijd tussen het laden van de resource en het moment waarop het element volledig zichtbaar is op het scherm.<br>
-Het is mogelijk om LCP te optimaliseren door elk van deze stappen aan te pakken, maar een eenvoudige manier is om eerst de images en videos te compressen. Dit verkleint de bestandsgrootte waardoor het grootste element sneller kan inladen. Als de LCP na compressie nog steeds te langzaam is, kun je optimalisaties in de LCP overwegen.<br>
+Het is mogelijk om LCP te optimaliseren door elk van deze stappen aan te pakken, maar een eenvoudige manier is om eerst de images en videos te compressen. Dit verkleint de bestandsgrootte waardoor het grootste element sneller kan inladen. Als de LCP na een compressie nog steeds te langzaam is, kun je optimalisaties in de LCP overwegen.<br>
 [Meer over Largest Contentful Paint](https://developer.chrome.com/docs/lighthouse/performance/lighthouse-largest-contentful-paint/?utm_source=lighthouse&utm_medium=devtools)
 [LCP optimaliseren](https://web.dev/articles/optimize-lcp)
 
@@ -40,8 +42,9 @@ Het CSS bestand bevat code die niet wordt gebruikt, waardoor het groter is dan n
 
 ***Preload Largest Contentful Paint image***<br>
 om het LCP element sneller in te laden kun je images op deze manier schrijven in HTML:<br>
-'<' link rel="preload" as="image" href="/images/grote-img.jpg" '>'<br>
-Met preload begint de browser de afbeelding te downloaden terwijl de pagina nog ingeladen wordt. Hierdoor wordt de afbeelding sneller weergegeven.
+'<' link rel="preload" as="image" href="/images/grote-img.jpg" width="50px" heighth="50px" '>'<br>
+Met preload begint de browser de afbeelding te downloaden terwijl de pagina nog ingeladen wordt. Hierdoor wordt de afbeelding sneller weergegeven.<br>
+Het is belangrijk om de hoogte en breedte in HTML op te geven, anders springt de content van je pagina zodra de inhoud geladen is.
 
 ***Image elements do not have explicit width and height***<br>
 Dit betekent dat er niet is aangegeven hoe hoog en breed de imagfes moeten zijn. Hierdoor moet de browser deze afmetingen zelf berekenen terwijl de pagina wordt ingeladen, wat de laadtijd kan vertragen. Om dit te voorkomen, kun je altijd de height en width aan images aangeven CSS.
@@ -50,17 +53,22 @@ Dit betekent dat er niet is aangegeven hoe hoog en breed de imagfes moeten zijn.
 Dit betekent dat er overbodige CSS is geschreven.<br>
 Bijvoorbeeld: als twee elementen dezelfde achtergrondkleur hebben, kun je dat efficiënter opschrijven.<br>
 In plaats van dit:<br>
-h1 {<br>
+```CSS
+h1 {
   background-color: #000000;<br>
-}<br>
-h2 {<br>
+}
+h2 {
   background-color: #000000;<br>
-}<br>
+}
+```
 
 kan je de slectors in 1 regel plaatsen:<br>
-h1, h2 {<br>
-  background-color: #000000;<br>
-}<br>
+```CSS
+h1, h2 {
+  background-color: #000000;
+}
+```
+
 Door beter gebruik te maken van CSS selectors kun je het aantal regels in je CSS bestand verminderen. Dit zorgt ervoor dat de browser de CSS sneller kan downloaden.<br>
 [Minify CSS](https://developer.chrome.com/docs/lighthouse/performance/unminified-css/?utm_source=lighthouse&utm_medium=devtools)
 
@@ -102,26 +110,26 @@ Een oplossing hiervoor is om je code op te splitsen in kleinere functies, zodat 
 
 ### passed audit (groen)
 
-***Properly size images***<br>
-***Defer offscreen images***<br>
-***Minify JavaScript***<br>
-***Enable text compression***<br>
-***Preconnect to required origins***<br>
-***Initial server response time was short Root document took 10 ms***<br>
-***Avoid multiple page redirects***<br>
-***Use HTTP/2***<br>
-***Use video formats for animated content***<br>
-***Remove duplicate modules in JavaScript bundles***<br>
-***Avoid serving legacy JavaScript to modern browsers***<br>
-***Avoids enormous network payloads Total size was 898 KiB***<br>
-***Avoids an excessive DOM size 179 elements***<br>
-***JavaScript execution time 0.2 s***<br>
-***Minimizes main-thread work 0.9 s***<br>
-***Largest Contentful Paint image was not lazily loaded***<br>
-***Uses passive listeners to improve scrolling performance***<br>
-***Avoids document.write()***<br>
-***Has a <meta name="viewport"> tag with width or initial-scale***<br>
-***Page didn't prevent back/forward cache restoration***<br>
+Properly size images<br>
+Defer offscreen images<br>
+Minify JavaScript<br>
+Enable text compression<br>
+Preconnect to required origins<br>
+Initial server response time was short Root document took 10 ms<br>
+Avoid multiple page redirects<br>
+Use HTTP/2<br>
+Use video formats for animated content<br>
+Remove duplicate modules in JavaScript bundles<br>
+Avoid serving legacy JavaScript to modern browsers<br>
+Avoids enormous network payloads Total size was 898 KiB<br>
+Avoids an excessive DOM size 179 elements<br>
+JavaScript execution time 0.2 s<br>
+Minimizes main-thread work 0.9 s<br>
+Largest Contentful Paint image was not lazily loaded<br>
+Uses passive listeners to improve scrolling performance<br>
+Avoids document.write()<br>
+Has a <meta name="viewport"> tag with width or initial-scale<br>
+Page didn't prevent back/forward cache restoration<br>
 
 
 
@@ -130,49 +138,49 @@ Een oplossing hiervoor is om je code op te splitsen in kleinere functies, zodat 
 ![image](https://github.com/user-attachments/assets/1d3aaaff-d3ab-4463-9bed-af56d05bd98b)
 
 ### Failed audit(rood)
-***Serve images in next-gen formats Potential savings of 1,006 KiB***<br>
-***Efficiently encode images Potential savings of 493 KiB***<br>
-***Eliminate render-blocking resources Potential savings of 220 ms***<br>
-***Reduce unused JavaScript – 23 KiB***<br>
-***Reduce unused CSS – 10 KiB***<br>
+***Serve images in next-gen formats Potential savings of 1,006 KiB<br>
+***Efficiently encode images Potential savings of 493 KiB<br>
+***Eliminate render-blocking resources Potential savings of 220 ms<br>
+***Reduce unused JavaScript – 23 KiB<br>
+***Reduce unused CSS – 10 KiB<br>
 
 ### verbeterings punten (geel)
-***Preload Largest Contentful Paint image***<br>
-***Image elements do not have explicit width and height***<br>
-***Minify CSS Potential savings of 5 KiB***<br>
-***Serve static assets with an efficient cache policy 17 resources found***<br>
-***Ensure text remains visible during webfont load***<br>
-***Does not use passive listeners to improve scrolling performance***<br>
-***Properly size images Potential savings of 514 KiB***<br>
-***Reduce unused CSS Potential savings of 10 KiB***<br>
-***Reduce unused JavaScript Potential savings of 136 KiB***<br>
+Preload Largest Contentful Paint image<br>
+Image elements do not have explicit width and height<br>
+Minify CSS Potential savings of 5 KiB<br>
+Serve static assets with an efficient cache policy 17 resources found<br>
+Ensure text remains visible during webfont load<br>
+Does not use passive listeners to improve scrolling performancebr>
+Properly size images Potential savings of 514 KiB<br>
+Reduce unused CSS Potential savings of 10 KiB<br>
+Reduce unused JavaScript Potential savings of 136 KiB<br>
 
 ### grijs
-***Avoid large layout shifts 1 layout shift found***<br>
-***Avoid non-composited animations 7 animated elements found***<br>
+***Avoid large layout shifts 1 layout shift found<br>
+***Avoid non-composited animations 7 animated elements found<br>
 ***Avoid chaining critical requests 7 chains found***<br>
-***Minimize third-party usage Third-party code blocked the main thread for 0 ms***<br>
-***Largest Contentful Paint element 1,000 ms***<br>
+***Minimize third-party usage Third-party code blocked the main thread for 0 ms<br>
+***Largest Contentful Paint element 1,000 ms<br>
 
 passed audit (groen)
-***Defer offscreen images***<br>
-***Minify JavaScript***<br>
-***Enable text compression***<br>
-***Preconnect to required origins***<br>
-***initial server response time was short Root document took 10 ms***<br>
-***Avoid multiple page redirects***<br>
-***Use HTTP/2***<br>
-***Use video formats for animated content***<br>
-***Remove duplicate modules in JavaScript bundles***<br>
-***Avoid serving legacy JavaScript to modern browsers***<br>
-***Avoids enormous network payloads Total size was 1,866 KiB***<br>
-***Avoids an excessive DOM size 347 elements***<br>
-***JavaScript execution time 0.1 s***<br>
-***Minimizes main-thread work 0.6 s***<br>
-***Largest Contentful Paint image was not lazily loaded***<br>
-***Avoids document.write()***<br>
-***Has a <meta name="viewport"> tag with width or initial-scale***<br>
-***Page didn't prevent back/forward cache restoration***<br>
+Defer offscreen images<br>
+Minify JavaScript<br>
+Enable text compression<br>
+Preconnect to required originsbr>
+initial server response time was short Root document took 10 ms<br>
+Avoid multiple page redirects<br>
+Use HTTP/2<br>
+Use video formats for animated content<br>
+Remove duplicate modules in JavaScript bundles<br>
+Avoid serving legacy JavaScript to modern browsers<br>
+Avoids enormous network payloads Total size was 1,866 KiB<br>
+Avoids an excessive DOM size 347 elements<br>
+JavaScript execution time 0.1 s<br>
+Minimizes main-thread work 0.6 s<br>
+Largest Contentful Paint image was not lazily loaded<br>
+Avoids document.write()<br>
+Has a <meta name="viewport"> tag with width or initial-scale<br>
+Page didn't prevent back/forward cache restoration<br>
 
 
 ### verschillen tussen mobile en desktop lighthouse test
@@ -200,19 +208,19 @@ De website is niet vaak genoeg bezocht door gebruikers, waardoor PageSpeed Insig
 ![image](https://github.com/user-attachments/assets/ba4b9429-49b0-4890-841a-d339e8db5d70)
 [webpagetest](https://www.webpagetest.org/result/250414_AiDcKQ_B4B/1/details/#waterfall_view_step1)
 
-In de screenshot zie je dat de afbeeldingen op de pagina JPG-bestanden zijn. De grootste afbeeldingen duren tot wel 1200 ms om te laden.
+In de screenshot zie je dat de afbeeldingen op de pagina JPG bestanden zijn. De grootste afbeeldingen duren tot wel 1200 ms om te laden.
 De foto's op de website kunnen omgezet worden naar WebP bestanden om de laad tijd te verminderen.
 
-Er worden nu vier CSS bestanden geladen, waarvan één eigenlijk alleen fonts bevat. De browser moet nu vier keer iets ophalen.
+Er worden nu vier CSS bestanden geladen, waarvan één alleen fonts bevat. De browser moet nu vier keer een CSS bestand ophalen.
 
 Er zijn ook meerdere JavaScript bestanden, die ingeladen worden. om de performance te verbeteren kan het in 1 bestand geplaatst worden en ook code die niet gebruikt wordt eruit te halen.
 
 ## Verbeteringen
 
-de website gebruikt 4 CSS bestanden, dit kan veranderd worden naar 2, 1 voor de huistijl en 1 voor derest van de styling.
+De website gebruikt momenteel vier aparte CSS-bestanden. Dit kan efficiënter worden ingericht door het terug te brengen naar twee bestanden: één voor de huisstijl en één voor de overige styling.
 ![Screenshot 2025-04-16 091906](https://github.com/user-attachments/assets/f413ef88-523a-4898-94a1-98c39957048a)
 
-er is heel veel CSS geschreven op deze website.
+Er is daarnaast erg veel CSS geschreven voor deze website. Een voorbeeld:
 bijvoorbeeld
 ```CSS
   .menu {
@@ -221,18 +229,16 @@ bijvoorbeeld
   }
 
 ```
-padding en margins worden vaker op deze manier geschreven.
-als het zo geschreven wordt:
+marges en padding worden vaak op deze uitgebreide manier geschreven. Door dit te herschrijven naar een 1 regel notatie:
 ```CSS
   .menu {
     padding: 20px 0 20px 0;
   }
 
-dan wordt het CSS bestand kleiner waardoor de browser dit ook sneller kan downloaden
-ook zijn er veel comments geschreven wat het CSS bestand langer maakt. dit zorgt ook ervoor dat het langer duurt om de website in te laden.
+wordt het CSS bestand kleiner, wat de laadtijd van de website verminderd. Daarnaast bevat het bestand veel comments, wat de bestandsgrootte verder vergroot en dus ook invloed heeft op de laadtijd.
 
-Ook Wordt er veel JavaScript in geladen op de website.
-als ik kijk naar hoe de website werkt denk ik dat javascript helemaal niet nodig is.
+Verder wordt er veel JavaScript geladen op de site. Gezien de huidige werking van de website lijkt dit overbodig. De site kan ook zonder JavaScript worden opgebouwd, wat de prestaties en laadtijd verbetert.
+
 
 
 ## conclusie
