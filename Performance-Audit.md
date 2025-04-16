@@ -130,48 +130,48 @@ passed audit (groen)
 ![image](https://github.com/user-attachments/assets/1d3aaaff-d3ab-4463-9bed-af56d05bd98b)
 
 rood
-Serve images in next-gen formats Potential savings of 1,006 KiB
-Efficiently encode images Potential savings of 493 KiB
-Eliminate render-blocking resources Potential savings of 220 ms
+***Serve images in next-gen formats Potential savings of 1,006 KiB***<br>
+***Efficiently encode images Potential savings of 493 KiB***<br>
+***Eliminate render-blocking resources Potential savings of 220 ms***<br>
 
 geel
-Preload Largest Contentful Paint image
-Image elements do not have explicit width and height
-Minify CSS Potential savings of 5 KiB
-Serve static assets with an efficient cache policy 17 resources found
-Ensure text remains visible during webfont load
-Does not use passive listeners to improve scrolling performance
-Properly size images Potential savings of 514 KiB
-Reduce unused CSS Potential savings of 10 KiB
-Reduce unused JavaScript Potential savings of 136 KiB
+***Preload Largest Contentful Paint image***<br>
+***Image elements do not have explicit width and height***<br>
+***Minify CSS Potential savings of 5 KiB***<br>
+***Serve static assets with an efficient cache policy 17 resources found***<br>
+***Ensure text remains visible during webfont load***<br>
+***Does not use passive listeners to improve scrolling performance***<br>
+***Properly size images Potential savings of 514 KiB***<br>
+***Reduce unused CSS Potential savings of 10 KiB***<br>
+***Reduce unused JavaScript Potential savings of 136 KiB***<br>
 
 grijs
-Avoid large layout shifts 1 layout shift found
-Avoid non-composited animations 7 animated elements found
-Avoid chaining critical requests 7 chains found
-Minimize third-party usage Third-party code blocked the main thread for 0 ms
-Largest Contentful Paint element 1,000 ms
+***Avoid large layout shifts 1 layout shift found***<br>
+***Avoid non-composited animations 7 animated elements found***<br>
+***Avoid chaining critical requests 7 chains found***<br>
+***Minimize third-party usage Third-party code blocked the main thread for 0 ms***<br>
+***Largest Contentful Paint element 1,000 ms***<br>
 
 passed
 
-Defer offscreen images
-Minify JavaScript
-Enable text compression
-Preconnect to required origins
-initial server response time was short Root document took 10 ms
-Avoid multiple page redirects
-Use HTTP/2
-Use video formats for animated content
-Remove duplicate modules in JavaScript bundles
-Avoid serving legacy JavaScript to modern browsers
-Avoids enormous network payloads Total size was 1,866 KiB
-Avoids an excessive DOM size 347 elements
-JavaScript execution time 0.1 s
-Minimizes main-thread work 0.6 s
-Largest Contentful Paint image was not lazily loaded
-Avoids document.write()
-Has a <meta name="viewport"> tag with width or initial-scale
-Page didn't prevent back/forward cache restoration
+***Defer offscreen images***<br>
+***Minify JavaScript***<br>
+***Enable text compression***<br>
+***Preconnect to required origins***<br>
+***initial server response time was short Root document took 10 ms***<br>
+***Avoid multiple page redirects***<br>
+***Use HTTP/2***<br>
+***Use video formats for animated content***<br>
+***Remove duplicate modules in JavaScript bundles***<br>
+***Avoid serving legacy JavaScript to modern browsers***<br>
+***Avoids enormous network payloads Total size was 1,866 KiB***<br>
+***Avoids an excessive DOM size 347 elements***<br>
+***JavaScript execution time 0.1 s***<br>
+***Minimizes main-thread work 0.6 s***<br>
+***Largest Contentful Paint image was not lazily loaded***<br>
+***Avoids document.write()***<br>
+***Has a <meta name="viewport"> tag with width or initial-scale***<br>
+***Page didn't prevent back/forward cache restoration***<br>
 
 
 ## PageSpeed Insights
