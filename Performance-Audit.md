@@ -200,20 +200,17 @@ De website is niet vaak genoeg bezocht door gebruikers, waardoor PageSpeed Insig
 ![image](https://github.com/user-attachments/assets/ba4b9429-49b0-4890-841a-d339e8db5d70)
 [webpagetest](https://www.webpagetest.org/result/250414_AiDcKQ_B4B/1/details/#waterfall_view_step1)
 
-In de screenshot zie je dat verschillende afbeeldingen op de pagina JPG-bestanden zijn. De grootste afbeeldingen duren tot wel 1200 ms om te laden.
+In de screenshot zie je dat de afbeeldingen op de pagina JPG-bestanden zijn. De grootste afbeeldingen duren tot wel 1200 ms om te laden.
 De foto's op de website kunnen omgezet worden naar WebP bestanden om de laad tijd te verminderen.
 
 Er worden nu vier CSS bestanden geladen, waarvan één eigenlijk alleen fonts bevat. De browser moet nu vier keer iets ophalen.
-Door alles in een CSS bestand te plaatsen, maak je het simpeler voor de browser, waardoor de pagina sneller kan inladen.
 
+Er zijn ook meerdere JavaScript bestanden, die ingeladen worden. om de performance te verbeteren kan het in 1 bestand geplaatst worden en ook code die niet gebruikt wordt eruit te halen.
 
 ## Verbeteringen
 
 de website gebruikt 4 CSS bestanden, dit kan veranderd worden naar 2, 1 voor de huistijl en 1 voor derest van de styling.
 ![Screenshot 2025-04-16 091906](https://github.com/user-attachments/assets/f413ef88-523a-4898-94a1-98c39957048a)
-
-Ook Wordt er veel JavaScript in geladen op de website.
-als ik kijk naar hoe de website werkt denk ik dat javascript helemaal niet nodig is.
 
 er is heel veel CSS geschreven op deze website.
 bijvoorbeeld
@@ -234,10 +231,14 @@ als het zo geschreven wordt:
 dan wordt het CSS bestand kleiner waardoor de browser dit ook sneller kan downloaden
 ook zijn er veel comments geschreven wat het CSS bestand langer maakt. dit zorgt ook ervoor dat het langer duurt om de website in te laden.
 
+Ook Wordt er veel JavaScript in geladen op de website.
+als ik kijk naar hoe de website werkt denk ik dat javascript helemaal niet nodig is.
+
 
 ## conclusie
 de website heeft goede score op performance. Dit komt doordat het een kleine website is.
-als we naar de code kijken dan kunnen we wel verbeteringen zien in CSS, JavaScript en bestands formaten.
+als we naar de code kijken dan kunnen we wel verbeteringen maken in CSS, JavaScript en bestands formaten.
+voor nu is dit geen probleem, maar als we website gaat uitbreiden dan zal de performance omlaag gaan.
 
 
 
