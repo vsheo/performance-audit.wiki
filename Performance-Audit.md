@@ -246,7 +246,7 @@ Verder wordt er veel JavaScript geladen op de site. Gezien de huidige werking va
 ## conclusie
 de website heeft goede score op performance. Dit komt doordat het een kleine website is.
 als we naar de code kijken dan kunnen we wel verbeteringen maken in CSS, JavaScript en bestands formaten.
-voor nu is dit geen probleem, maar als we website gaat uitbreiden dan zal de performance omlaag gaan.
+voor nu is dit geen probleem, maar als de website gaat uitbreiden dan zal de performance omlaag gaan.
 
 
 
