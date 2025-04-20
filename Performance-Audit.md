@@ -235,6 +235,7 @@ marges en padding worden vaak op deze uitgebreide manier geschreven. Door dit te
   .menu {
     padding: 20px 0 20px 0;
   }
+```
 
 wordt het CSS bestand kleiner, wat de laadtijd van de website verminderd. Daarnaast bevat het bestand veel comments, wat de bestandsgrootte verder vergroot en dus ook invloed heeft op de laadtijd.
 
